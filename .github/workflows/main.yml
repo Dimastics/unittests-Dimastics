@@ -1,0 +1,26 @@
+name: Run unit tests
+
+on:
+  push:
+
+jobs:
+  tests:
+    name: Run tests on Ubuntu and Windows
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests (rectangle + triangle)
+        working-directory: itmo_tools_2025-19/PythonFiles
+        run: |
+          python -m unittest rectangle triangle
